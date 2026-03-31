@@ -1,0 +1,40 @@
+services:
+  - type: pserv
+    runtime: docker
+    name: quant-microstructure-api
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /api/health/live
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEMO_MODE
+        value: "true"
+      - key: AUTO_START
+        value: "true"
+      - key: PAPER_TRADING
+        value: "true"
+      - key: AUTH_SECRET_KEY
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@quant.local
+      - key: ADMIN_NAME
+        value: Quant Admin
+      - key: ADMIN_PASSWORD
+        sync: false
+
+  - type: web
+    runtime: docker
+    name: quant-microstructure-ui
+    rootDir: frontend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    envVars:
+      - key: API_UPSTREAM_HOSTPORT
+        fromService:
+          type: pserv
+          name: quant-microstructure-api
+          property: hostport
