@@ -7,7 +7,6 @@ services:
     dockerContext: .
     plan: starter
     autoDeployTrigger: off
-    healthCheckPath: /api/health/live
     envVars:
       - key: APP_ENV
         value: production
