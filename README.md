@@ -13,6 +13,8 @@ Production-oriented scaffold for an AI-assisted crypto trading platform with:
 - React operations dashboard for live PnL, equity, and trade history
 - Dockerized runtime via `docker-compose up`
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/mglitch-byte/quan)
+
 ## Quick Start
 
 1. Copy `.env.example` to `.env`.
@@ -30,6 +32,19 @@ docker-compose up --build
 - Prometheus metrics: `http://localhost:8000/metrics`
 - Dashboard: `http://localhost:3000`
 
+## Render Deploy
+
+Use the Deploy to Render button above or open:
+
+`https://render.com/deploy?repo=https://github.com/mglitch-byte/quan`
+
+Render will create:
+
+- `quant-microstructure-api` as a private backend service
+- `quant-microstructure-ui` as the public dashboard
+
+During setup, enter a strong value for `ADMIN_PASSWORD` when Render prompts for it.
+
 ## Live Trading Safety
 
 The stack defaults to paper trading and synthetic/demo feeds. To enable live routing:
@@ -44,4 +59,3 @@ The stack defaults to paper trading and synthetic/demo feeds. To enable live rou
 - The default runtime is intentionally safe and demo-friendly.
 - Real exchange connectivity is implemented, but paper/demo mode remains the default execution path.
 - For production deployment, add secrets management, CI/CD, persistent storage, auth, and external observability backends.
-
